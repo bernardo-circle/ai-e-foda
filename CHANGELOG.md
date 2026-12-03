@@ -22,4 +22,3 @@ Preserva eventos e respostas no D1 e prepara a programação para acesso HTTPS.
 <!-- release: d6784f3489b47f255b9678d407f9e37be7aa0dd8 -->
 
 Publica a programação compartilhada: convites, identificação dos dez amigos e respostas sincronizadas entre aparelhos.
-

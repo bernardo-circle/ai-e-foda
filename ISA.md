@@ -29,7 +29,7 @@ A seção “Programação” lista os seis convites de 4 a 6 de dezembro de 202
 - ISC-4: Permitir usar o convite e os formulários nas larguras de celular e desktop.
 - ISC-5: Permitir marcar e desmarcar o destaque na criação ou edição, sem alterar a ordem dos eventos.
 - [x] ISC-6: Preservar no D1 os seis eventos e as seis respostas do banco local (migração aplicada e contagens conferidas em 03/12/2026).
-- [ ] ISC-7: Abrir a programação pública de leitura e edição diretamente na raiz HTTPS, sem código na URL, encaminhando o convite antigo para a raiz.
+- [x] ISC-7: Abrir a programação pública de leitura e edição diretamente na raiz HTTPS, sem código na URL, encaminhando o convite antigo para a raiz.
 
 ## Test Strategy
 | isc | type | check | threshold | tool | anchors_to |
@@ -43,5 +43,5 @@ A seção “Programação” lista os seis convites de 4 a 6 de dezembro de 202
 | ISC-7 | assert | Consultar página, assets e API na raiz e no convite anterior; ambos mostram a mesma programação | pass | HTTP | hospedagem |
 
 ## Status
-Histórico: na publicação inicial foram conferidos os dez nomes, seis eventos e seis respostas. A nova raiz pública e o encaminhamento ainda aguardam verificação em produção.
+Na publicação inicial foram conferidos os dez nomes, seis eventos e seis respostas. Na versão 0.1.3, a raiz HTTPS abriu a identificação, o convite antigo encaminhou para a raiz e os dois caminhos da API retornaram a mesma programação.
 ISC-1 a ISC-3: `bun test` passou em 03/12/2026, com dois clientes HTTP e banco temporário. ISC-4 aguarda teste visual: o Interceptor não está instalado no PATH. Os endpoints do mural responderam no localhost e no endereço de rede do Mac.
