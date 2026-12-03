@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 — 2026-12-03
+<!-- release: b2e7f072f92620f89d8b81a7d32bc33f9eeb41c6 -->
+<!-- isc: ISC-6, ISC-7 -->
+
+Preserva eventos e respostas no D1 e prepara a programação para acesso HTTPS.
+
 ## 0.1.0 — 2026-12-03
 <!-- release: d6784f3489b47f255b9678d407f9e37be7aa0dd8 -->
 
