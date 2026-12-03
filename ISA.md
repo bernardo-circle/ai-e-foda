@@ -26,7 +26,7 @@ A seção “Programação” lista os seis convites de 4 a 6 de dezembro de 202
 - ISC-1: Exibir os próximos eventos em ordem de data e horário.
 - ISC-2: Persistir a criação, edição e exclusão em um mural compartilhado sem login.
 - ISC-3: Substituir a resposta anterior da mesma pessoa sem alterar as demais.
-- ISC-4: Permitir usar o convite e os formulários nas larguras de celular e desktop.
+- ISC-4: Permitir usar o convite e os formulários nas larguras de celular e desktop, com letreiro do grupo entre 1,8 e 2,5 rem.
 - ISC-5: Permitir marcar e desmarcar o destaque na criação ou edição, sem alterar a ordem dos eventos.
 - [x] ISC-6: Preservar no D1 os seis eventos e as seis respostas do banco local (migração aplicada e contagens conferidas em 03/12/2026).
 - [x] ISC-7: Abrir a programação pública de leitura e edição diretamente na raiz HTTPS, sem código na URL, encaminhando o convite antigo para a raiz.
