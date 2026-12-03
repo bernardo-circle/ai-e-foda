@@ -27,7 +27,7 @@ A seção “Programação” lista os seis convites de 4 a 6 de dezembro de 202
 - ISC-4: Permitir usar o convite e os formulários nas larguras de celular e desktop.
 - ISC-5: Permitir marcar e desmarcar o destaque na criação ou edição, sem alterar a ordem dos eventos.
 - [x] ISC-6: Preservar no D1 os seis eventos e as seis respostas do banco local (migração aplicada e contagens conferidas em 03/12/2026).
-- [ ] ISC-7: Abrir a programação e consultar respostas pelo convite HTTPS do Worker sem depender do servidor no Mac.
+- ISC-7: Abrir a programação e consultar respostas diretamente na raiz HTTPS do Worker, sem código na URL, mantendo o convite antigo funcional.
 
 ## Test Strategy
 | isc | type | check | threshold | tool | anchors_to |
@@ -38,8 +38,8 @@ A seção “Programação” lista os seis convites de 4 a 6 de dezembro de 202
 | ISC-4 | manual | Abrir convite e formulários no desktop e celular | utilizável | navegador | convite aprovado |
 | ISC-5 | assert | Criar, preservar e retirar o destaque | pass | bun test | destaque manual |
 | ISC-6 | assert | Conferir registros no D1 após migração | iguais ao banco local | consulta SQL | dados existentes |
-| ISC-7 | assert | Consultar página, assets e API no convite público; raiz sem convite retorna 404 | pass | HTTP | hospedagem |
+| ISC-7 | assert | Consultar página, assets e API na raiz e no convite anterior; ambos mostram a mesma programação | pass | HTTP | hospedagem |
 
 ## Status
-Hospedagem: pacote Workers compilado em dry-run e exercitado no runtime local com D1. Banco remoto criado na conta da turma; o critério de publicação é conferir o convite HTTPS e os registros migrados.
+Hospedagem em 03/12/2026: versão `18fd039e-c34c-4f8d-bf5e-fcce2a525daa` confirmada em `workers.dev`. O convite HTTPS retornou os dez nomes, os três recursos da interface e os mesmos seis eventos e seis respostas da API local. A raiz sem convite retornou 404 e a API sem identificação, 403.
 ISC-1 a ISC-3: `bun test` passou em 03/12/2026, com dois clientes HTTP e banco temporário. ISC-4 aguarda teste visual: o Interceptor não está instalado no PATH. Os endpoints do mural responderam no localhost e no endereço de rede do Mac.
