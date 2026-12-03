@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.4 — 2026-12-03
+<!-- release: e06a06709c37c5e4bf667f779bd95ed3d99de5c1 -->
+<!-- isc: ISC-8 -->
+
+Publica o letreiro maior aprovado na PR #1.
+
 ## 0.1.3 — 2026-12-03
 <!-- release: 7ab9cdd98a2b9cc6510d0edce3749ebb1316baf5 -->
 <!-- isc: ISC-7 -->
