@@ -1,2 +1,28 @@
 # ai-e-foda
-App do Ai eh foda meu consagrado, nosso grupo de WhatsApp de 20 anos de amizade.
+Programação do grupo de WhatsApp Ai é foda Meu Consagrado.
+
+## Testar o mural
+
+Com [Bun](https://bun.sh) instalado, rode na pasta do projeto:
+
+```sh
+bun server.ts
+```
+
+Abra o link **No Mac** impresso no terminal. Para usar pelo celular, abra o link **Na rede** no mesmo Wi-Fi, com o Mac ligado e o servidor rodando. A porta padrão é 4173; se estiver ocupada, use `PORT=4174 bun server.ts`. Para parar, use `Ctrl+C` no terminal do servidor.
+
+A programação inicial tem seis convites para 4 a 6 de dezembro de 2026. Use **Criar um evento** para criar outro, ou **Editar** para alterar ou excluir um convite. Marque **Destacar este evento ⭐** para dar ao convite o visual de ingresso na sua posição da agenda. A agenda mostra encontros futuros no horário local do Mac; eventos sem horário aparecem até o fim do dia.
+
+Ao abrir ou recarregar a página, escolha um dos dez nomes para entrar. O botão **Trocar** permite mudar de pessoa no mesmo aparelho. Cada nome tem uma resposta por evento: escolher o mesmo nome em outro aparelho permite ver e alterar a resposta anterior. A escolha não tem senha. Abas abertas atualizam o mural a cada cinco segundos.
+
+Os convites, respostas e o endereço do mural sobrevivem ao reinício em `.local/mural.sqlite`, fora do Git. Para rodar apenas no Mac não é preciso instalar dependências. Rode `bun test` para testar com um banco separado.
+
+## Publicação gratuita (Workers + D1)
+
+O Worker usa o mesmo código de eventos do servidor local. Configure um subdomínio `workers.dev` na conta Free. No Mac desta instalação, o comando de publicação usa `~/.claude/.env` (`CLOUDFLARE_ACCOUNT_ID` e `CLOUDFLARE_API_TOKEN`, com Workers Scripts: Edit e D1: Edit na conta escolhida).
+
+1. `bun install --frozen-lockfile` e `bunx --no-install cf deploy --dry-run` conferem o pacote sem publicação.
+2. Para a primeira publicação, crie um **D1 vazio** chamado `programacao-consagrados` com `bun ~/.claude/LIFEOS/TOOLS/CfEnv.ts d1 create --name programacao-consagrados`. Anote o UUID.
+3. Pause as edições no mural local para a transferência final. Gere a migração **fora do Git**, com `mkdir -p .local/d1-migrations` e `python3 scripts/export-d1.py > .local/d1-migrations/0001_mural.sql`. Esse arquivo contém os dados do grupo.
+4. Importe uma única vez: `bun ~/.claude/LIFEOS/TOOLS/CfEnv.ts d1 migrations apply <UUID> --dir .local/d1-migrations`. Confira as contagens de `events` e `replies` contra o banco local. Se retomar após uma interrupção, verifique o histórico de migrações antes de criar recursos ou reaplicar o arquivo.
+5. Execute `bun run deploy` e compartilhe o endereço HTTPS informado, sem acrescentar nenhum caminho. A pedido do grupo, a programação publicada é de leitura e edição públicas após a escolha de um nome, sem senha. O endereço anterior em `/m/…/` encaminha para o endereço principal. Atualizações de código não precisam copiar o banco outra vez.
