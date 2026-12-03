@@ -26,6 +26,8 @@ A seção “Programação” lista os seis convites de 4 a 6 de dezembro de 202
 - ISC-3: Substituir a resposta anterior da mesma pessoa sem alterar as demais.
 - ISC-4: Permitir usar o convite e os formulários nas larguras de celular e desktop.
 - ISC-5: Permitir marcar e desmarcar o destaque na criação ou edição, sem alterar a ordem dos eventos.
+- [x] ISC-6: Preservar no D1 os seis eventos e as seis respostas do banco local (migração aplicada e contagens conferidas em 03/12/2026).
+- [ ] ISC-7: Abrir a programação e consultar respostas pelo convite HTTPS do Worker sem depender do servidor no Mac.
 
 ## Test Strategy
 | isc | type | check | threshold | tool | anchors_to |
@@ -35,6 +37,8 @@ A seção “Programação” lista os seis convites de 4 a 6 de dezembro de 202
 | ISC-3 | assert | Respostas independentes e troca de opção | pass | bun test | presença |
 | ISC-4 | manual | Abrir convite e formulários no desktop e celular | utilizável | navegador | convite aprovado |
 | ISC-5 | assert | Criar, preservar e retirar o destaque | pass | bun test | destaque manual |
+| ISC-6 | assert | Conferir registros no D1 após migração | iguais ao banco local | consulta SQL | dados existentes |
+| ISC-7 | assert | Consultar página, assets e API no convite público; raiz sem convite retorna 404 | pass | HTTP | hospedagem |
 
 ## Status
 Hospedagem: pacote Workers compilado em dry-run e exercitado no runtime local com D1. Banco remoto criado na conta da turma; o critério de publicação é conferir o convite HTTPS e os registros migrados.
