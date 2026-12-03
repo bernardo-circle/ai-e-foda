@@ -23,6 +23,6 @@ O Worker usa o mesmo código de eventos do servidor local. Configure um subdomí
 
 1. `bun install --frozen-lockfile` e `bunx --no-install cf deploy --dry-run` conferem o pacote sem publicação.
 2. Para a primeira publicação, crie um **D1 vazio** chamado `programacao-consagrados` com `bun ~/.claude/LIFEOS/TOOLS/CfEnv.ts d1 create --name programacao-consagrados`. Anote o UUID.
-3. Pause as edições no mural local para a transferência final. Gere a migração **fora do Git**, com `mkdir -p .local/d1-migrations` e `python3 scripts/export-d1.py > .local/d1-migrations/0001_mural.sql`. Esse arquivo contém o convite privado e as respostas.
+3. Pause as edições no mural local para a transferência final. Gere a migração **fora do Git**, com `mkdir -p .local/d1-migrations` e `python3 scripts/export-d1.py > .local/d1-migrations/0001_mural.sql`. Esse arquivo contém os dados do grupo.
 4. Importe uma única vez: `bun ~/.claude/LIFEOS/TOOLS/CfEnv.ts d1 migrations apply <UUID> --dir .local/d1-migrations`. Confira as contagens de `events` e `replies` contra o banco local. Se retomar após uma interrupção, verifique o histórico de migrações antes de criar recursos ou reaplicar o arquivo.
-5. Execute `bun run deploy` e compartilhe o endereço HTTPS informado, sem acrescentar nenhum caminho. O convite anterior em `/m/…/` também abre a mesma programação. Atualizações de código não precisam copiar o banco outra vez.
+5. Execute `bun run deploy` e compartilhe o endereço HTTPS informado, sem acrescentar nenhum caminho. A pedido do grupo, a programação publicada é de leitura e edição públicas após a escolha de um nome, sem senha. O endereço anterior em `/m/…/` encaminha para o endereço principal. Atualizações de código não precisam copiar o banco outra vez.

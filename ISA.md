@@ -11,7 +11,9 @@ Um convite no WhatsApp leva direto à agenda da turma.
 - A cada acesso, a pessoa escolhe seu nome em ordem alfabética. Pode trocar a resposta em outro aparelho ou tocar de novo na opção marcada para ficar sem resposta.
 - O mesmo mural abre no computador e no celular na rede local.
 
-Hospedagem: o convite deve abrir via HTTPS fora do Wi-Fi, mesmo com o Mac desligado. A migração precisa preservar eventos, respostas e identificadores; até a publicação confirmada, o mural local continua sendo a referência.
+Hospedagem: o endereço principal do Worker deve abrir via HTTPS fora do Wi-Fi, mesmo com o Mac desligado. Os dados compartilhados ficam no D1.
+
+Decisão do grupo em 03/12/2026: após confirmar que qualquer pessoa com o endereço poderá escolher um nome e editar, o responsável pediu “sim quero compartilhar sem o codigo”. A raiz é pública, inclusive para gravar eventos e respostas após a escolha de nome. O UUID fica apenas para compatibilidade com o link que já circulou; não é um controle de acesso.
 
 ### L1 · Full articulation
 Referência aprovada na conversa em 03/12/2026: convite “Churrasco na casa da Bia”, data, nomes confirmados e botões “Vou” e “Não vou”. Fundo de papel creme, títulos cobalto e datas tomate; sem navegação por períodos.
@@ -27,7 +29,7 @@ A seção “Programação” lista os seis convites de 4 a 6 de dezembro de 202
 - ISC-4: Permitir usar o convite e os formulários nas larguras de celular e desktop.
 - ISC-5: Permitir marcar e desmarcar o destaque na criação ou edição, sem alterar a ordem dos eventos.
 - [x] ISC-6: Preservar no D1 os seis eventos e as seis respostas do banco local (migração aplicada e contagens conferidas em 03/12/2026).
-- ISC-7: Abrir a programação e consultar respostas diretamente na raiz HTTPS do Worker, sem código na URL, mantendo o convite antigo funcional.
+- [ ] ISC-7: Abrir a programação pública de leitura e edição diretamente na raiz HTTPS, sem código na URL, encaminhando o convite antigo para a raiz.
 
 ## Test Strategy
 | isc | type | check | threshold | tool | anchors_to |
@@ -41,5 +43,5 @@ A seção “Programação” lista os seis convites de 4 a 6 de dezembro de 202
 | ISC-7 | assert | Consultar página, assets e API na raiz e no convite anterior; ambos mostram a mesma programação | pass | HTTP | hospedagem |
 
 ## Status
-Hospedagem em 03/12/2026: versão `18fd039e-c34c-4f8d-bf5e-fcce2a525daa` confirmada em `workers.dev`. O convite HTTPS retornou os dez nomes, os três recursos da interface e os mesmos seis eventos e seis respostas da API local. A raiz sem convite retornou 404 e a API sem identificação, 403.
+Histórico: na publicação inicial foram conferidos os dez nomes, seis eventos e seis respostas. A nova raiz pública e o encaminhamento ainda aguardam verificação em produção.
 ISC-1 a ISC-3: `bun test` passou em 03/12/2026, com dois clientes HTTP e banco temporário. ISC-4 aguarda teste visual: o Interceptor não está instalado no PATH. Os endpoints do mural responderam no localhost e no endereço de rede do Mac.
