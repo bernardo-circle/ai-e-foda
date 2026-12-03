@@ -30,6 +30,7 @@ A seção “Programação” lista os seis convites de 4 a 6 de dezembro de 202
 - ISC-5: Permitir marcar e desmarcar o destaque na criação ou edição, sem alterar a ordem dos eventos.
 - [x] ISC-6: Preservar no D1 os seis eventos e as seis respostas do banco local (migração aplicada e contagens conferidas em 03/12/2026).
 - [x] ISC-7: Abrir a programação pública de leitura e edição diretamente na raiz HTTPS, sem código na URL, encaminhando o convite antigo para a raiz.
+- [x] ISC-8: Entregar no cabeçalho o tamanho responsivo de 1,8 a 2,5 rem aprovado na PR #1 (regra `.brand` em `public/mural.css`).
 
 ## Test Strategy
 | isc | type | check | threshold | tool | anchors_to |
