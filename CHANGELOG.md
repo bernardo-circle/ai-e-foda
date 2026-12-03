@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 — 2026-12-03
+<!-- release: c52967f70dd25c8e72dc4eb7f8b39df5185d6092 -->
+<!-- isc: ISC-7 -->
+
+Abre a programação no endereço principal e mantém o convite anterior funcionando.
+
 ## 0.1.1 — 2026-12-03
 <!-- release: b2e7f072f92620f89d8b81a7d32bc33f9eeb41c6 -->
 <!-- isc: ISC-6, ISC-7 -->
