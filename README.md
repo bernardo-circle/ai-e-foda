@@ -19,6 +19,22 @@ Os convites, respostas e o endereço do mural sobrevivem ao reinício em `.local
 
 ## Publicação gratuita (Workers + D1)
 
+### Atualizações após o merge
+
+O GitHub Actions testa e compila as PRs para `main`. Para publicar o merge mesmo com o Mac desligado, conecte uma vez o **Worker existente** `programacao-consagrados` ao repositório `bernardo-circle/ai-e-foda` em **Settings → Build → Connect** no painel da Cloudflare. Autorize apenas esse repositório no GitHub. A conexão fica na conta da Cloudflare, fora deste repositório.
+
+| Configuração no Workers Builds | Valor |
+| --- | --- |
+| Branch de produção | `main` |
+| Diretório | Raiz do repositório |
+| Build command | `bun install --frozen-lockfile && bun test` |
+| Deploy command (no ambiente da Cloudflare) | `bunx --no-install cf deploy` |
+| Builds de outras branches / previews | Desativados |
+
+O comando de publicação compila o Worker com Vite. Se os testes ou a compilação falharem, a versão anterior continua no ar. O histórico de builds no painel mostra qual commit foi publicado; o banco D1 existente continua vinculado entre versões.
+
+### Publicação pelo Mac
+
 O Worker usa o mesmo código de eventos do servidor local. Configure um subdomínio `workers.dev` na conta Free. No Mac desta instalação, o comando de publicação usa `~/.claude/.env` (`CLOUDFLARE_ACCOUNT_ID` e `CLOUDFLARE_API_TOKEN`, com Workers Scripts: Edit e D1: Edit na conta escolhida).
 
 1. `bun install --frozen-lockfile` e `bunx --no-install cf deploy --dry-run` conferem o pacote sem publicação.
