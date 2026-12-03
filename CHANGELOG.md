@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3 — 2026-12-03
+<!-- release: 7ab9cdd98a2b9cc6510d0edce3749ebb1316baf5 -->
+<!-- isc: ISC-7 -->
+
+Encaminha os convites anteriores para a programação pública do grupo.
+
 ## 0.1.2 — 2026-12-03
 <!-- release: c52967f70dd25c8e72dc4eb7f8b39df5185d6092 -->
 <!-- isc: ISC-7 -->
