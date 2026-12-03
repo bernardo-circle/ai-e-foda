@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<!-- Eventos destacados viram ingressos de papel com a data no canhoto. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f3e7"><meta name="robots" content="noindex">
+  <title>Programação · Ai é foda Meu Consagrado</title>
+  <link rel="stylesheet" href="mural.css"><script src="mural.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap mast"><b class="brand">Ai é foda Meu Consagrado</b><button id="switch-member" hidden></button></div></header>
+  <main class="wrap">
+    <section id="identity" aria-labelledby="name-heading">
+      <h1 id="name-heading" tabindex="-1">Quem é você?</h1>
+      <p>Escolha seu nome para entrar na programação.</p>
+      <div class="members"><!-- membros --></div>
+    </section>
+    <section id="schedule" hidden>
+    <div class="intro"><h1 id="schedule-heading" tabindex="-1">Programação</h1>
+      <button class="primary" id="new-event"><b aria-hidden="true">＋</b> Criar um evento</button>
+    </div>
+    <p id="status" role="status"></p>
+    <section id="events" aria-label="Próximos eventos">Carregando os convites…</section>
+    </section>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-heading">
+    <h2 id="editor-heading">Criar um evento</h2>
+    <form id="event-form">
+      <label>Nome do evento<input name="title" maxlength="90" required placeholder="O que vamos fazer?"></label>
+      <div class="fields"><label>Data<input name="day" type="date" required></label>
+      <label>Horário <small>(opcional)</small><input type="time" name="time"></label></div>
+      <label>Local <small>(opcional)</small><input name="place" maxlength="160" placeholder="Pode combinar depois"></label>
+      <label class="highlight-option"><input type="checkbox" name="featured">Destacar este evento ⭐</label>
+      <p role="alert" class="error"></p>
+      <div class="actions"><button class="primary" type="submit">Salvar evento</button><button type="button" data-close>Cancelar</button></div>
+      <button id="remove" type="button" class="text-action">Excluir evento</button>
+    </form>
+  </dialog>
+  <template id="ticket"><article>
+    <div class="stub"><span class="weekday"></span><strong class="day"></strong><span class="month"></span></div>
+    <div class="body"><h2><button class="edit title" title="Editar este evento"></button></h2>
+      <p class="details"></p><div class="attendees"></div>
+      <div class="responses"><span>Você vai?</span><button class="yes" aria-pressed="false">Vou</button><button class="maybe" aria-pressed="false">Pensando</button><button class="no" aria-pressed="false">Não vou</button><button class="edit edit-link">Editar</button></div>
+    </div>
+  </article></template>
+</body></html>

@@ -1,0 +1,15 @@
+{
+  "name": "programacao-consagrados",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "test": "bun test",
+    "deploy": "bun \"$HOME/.claude/LIFEOS/TOOLS/CfEnv.ts\" deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.0.0-beta.sha-6d8b1ee0b",
+    "cf": "1.0.0-beta.5",
+    "vite": "8"
+  }
+}
