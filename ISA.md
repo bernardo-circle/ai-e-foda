@@ -45,7 +45,7 @@ Cada branch de PR publica uma URL de Preview do Worker para teste antes do merge
 - [x] ISC-14: Publicar cada branch de PR em uma URL de Preview acessível ligada somente ao D1 de teste.
 - [ ] ISC-15: Anti: o Worker de prévia ou as partidas locais escrevem no D1 de produção.
 - [x] ISC-16: Mesclar uma PR em `main` publica a versão validada no Worker de produção sem trocar ou recriar o D1 de produção.
-- [ ] ISC-17: Disponibilizar a produção no endereço `https://ai-e-foda-meu-consagrado.bevinhaes.workers.dev/` sem trocar o D1 de produção.
+- [x] ISC-17: Disponibilizar a produção no endereço `https://ai-eh-foda-meu-consagrado.bevinhaes.workers.dev/` sem trocar o D1 de produção.
 
 ## Test Strategy
 | isc | type | check | threshold | tool | anchors_to |
@@ -70,4 +70,4 @@ Cada branch de PR publica uma URL de Preview do Worker para teste antes do merge
 ## Status
 Na publicação inicial foram conferidos os dez nomes, seis eventos e seis respostas. Na versão 0.1.3, a raiz HTTPS abriu a identificação, o convite antigo encaminhou para a raiz e os dois caminhos da API retornaram a mesma programação.
 ISC-1 a ISC-3: `bun test` passou em 03/12/2026, com dois clientes HTTP e banco temporário. ISC-4 aguarda teste visual: o Interceptor não está instalado no PATH. Os endpoints do mural responderam no localhost e no endereço de rede do Mac.
-Na versão 0.1.5, `bun test` passou com 59 verificações; os recordes estão cobertos por testes de máximo, ordenação e persistência. A PR #3 gerou uma URL de Preview com o D1 de teste; o endpoint de ranking respondeu HTTP 200. O merge em `main` publicou a produção no Worker anterior, cuja raiz respondeu HTTP 200. O D1 de produção permanece ligado pelo mesmo UUID. ISC-17 está em andamento para renomear o Worker e atualizar a URL pública.
+Na versão 0.1.5, `bun test` passou com 59 verificações; os recordes estão cobertos por testes de máximo, ordenação e persistência. A PR #3 gerou uma URL de Preview com o D1 de teste; o endpoint de ranking respondeu HTTP 200. A URL de produção `https://ai-eh-foda-meu-consagrado.bevinhaes.workers.dev/` está ativa e responde HTTP 200. O D1 de produção permanece ligado pelo mesmo UUID.
