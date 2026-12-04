@@ -3,6 +3,8 @@ const editor = $("#editor");
 const identity = $("#identity");
 const eventForm = $("#event-form");
 const schedule = $("#schedule");
+const home = $("#home");
+const games = $("#games");
 const switchMember = $("#switch-member");
 let member = "";
 let editing = null;
@@ -18,6 +20,51 @@ async function api(path, method = "GET", data) {
   if (!res.ok) throw new Error((await res.json()).message || "O mural não respondeu.");
   return res.status === 204 ? null : res.json();
 }
+
+async function refreshHighscores() {
+  const list = $("#highscore-list");
+  try {
+    const entries = await api("games/highscores");
+    list.replaceChildren();
+    if (!entries.length) {
+      list.append(Object.assign(document.createElement("li"), { textContent: "Ainda não há recordes. Faça a primeira corrida!" }));
+      return;
+    }
+    entries.forEach((entry, index) => {
+      const row = document.createElement("li");
+      if (entry.person === member) row.classList.add("current-player");
+      const rank = document.createElement("span");
+      rank.className = "rank";
+      rank.textContent = String(index + 1).padStart(2, "0");
+      const name = document.createElement("strong");
+      name.textContent = entry.name;
+      if (entry.person === member) {
+        const you = document.createElement("span");
+        you.className = "you";
+        you.textContent = "você";
+        name.append(you);
+      }
+      const score = document.createElement("span");
+      score.className = "score-value";
+      score.textContent = String(entry.score).padStart(5, "0");
+      row.append(rank, name, score);
+      list.append(row);
+    });
+  } catch {
+    list.replaceChildren(Object.assign(document.createElement("li"), { textContent: "Não foi possível carregar o hiscore." }));
+  }
+}
+
+window.addEventListener("game:leaderboard-refresh", refreshHighscores);
+window.addEventListener("game:score", async event => {
+  try {
+    const result = await api("games/highscore", "POST", { score: event.detail.score });
+    event.detail.onSaved(result);
+    await refreshHighscores();
+  } catch {
+    event.detail.onError();
+  }
+});
 
 function showEditor(event = null) {
   editing = event;
@@ -142,11 +189,29 @@ identity.onclick = e => {
   member = choice.dataset.member;
   switchMember.textContent = `${choice.textContent} · Trocar`;
   identity.hidden = true;
-  schedule.hidden = false;
+  home.hidden = false;
   switchMember.hidden = false;
+  $("#open-schedule").focus();
+};
+$("#open-schedule").onclick = () => {
+  home.hidden = true;
+  schedule.hidden = false;
   $("#schedule-heading").focus();
   refresh();
 };
+$("#open-games").onclick = () => {
+  home.hidden = true;
+  games.hidden = false;
+  $("#games-heading").focus();
+  window.dispatchEvent(new Event("game:leaderboard-refresh"));
+  window.dispatchEvent(new Event("dino:show"));
+};
+document.querySelectorAll("[data-home]").forEach(button => button.onclick = () => {
+  schedule.hidden = true;
+  games.hidden = true;
+  home.hidden = false;
+  $("#open-schedule").focus();
+});
 function chooseMember() {
   if (editor.open) editor.close();
   member = "";
@@ -156,6 +221,8 @@ function chooseMember() {
   $("#status").textContent = "";
   switchMember.hidden = true;
   schedule.hidden = true;
+  home.hidden = true;
+  games.hidden = true;
   identity.hidden = false;
   $("#name-heading").focus();
 }

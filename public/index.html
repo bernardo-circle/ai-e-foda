@@ -5,7 +5,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f3e7"><meta name="robots" content="noindex">
   <title>Programação · Ai é foda Meu Consagrado</title>
-  <link rel="stylesheet" href="mural.css"><script src="mural.js" defer></script>
+  <link rel="stylesheet" href="mural.css"><script src="mural.js" defer></script><script src="dino.js" defer></script>
 </head>
 <body>
   <header><div class="wrap mast"><b class="brand">Ai é foda Meu Consagrado</b><button id="switch-member" hidden></button></div></header>
@@ -15,12 +15,39 @@
       <p>Escolha seu nome para entrar na programação.</p>
       <div class="members"><!-- membros --></div>
     </section>
+    <section id="home" hidden aria-label="Navegação principal">
+      <div class="home-options">
+        <button class="home-card" id="open-schedule"><strong>Programação</strong><span>Agenda detalhada da galera</span><b>Entrar</b></button>
+        <button class="home-card game-card" id="open-games"><strong>Jogos</strong><span>Tente ficar na frente do Goba nos rankings</span><b>Jogar</b></button>
+      </div>
+    </section>
     <section id="schedule" hidden>
+    <button class="back-link" data-home>← Início</button>
     <div class="intro"><h1 id="schedule-heading" tabindex="-1">Programação</h1>
       <button class="primary" id="new-event"><b aria-hidden="true">＋</b> Criar um evento</button>
     </div>
     <p id="status" role="status"></p>
     <section id="events" aria-label="Próximos eventos">Carregando os convites…</section>
+    </section>
+    <section id="games" hidden aria-labelledby="games-heading">
+      <button class="back-link" data-home>← Início</button>
+      <div class="intro"><div><p class="eyebrow">JOGOS</p><h1 id="games-heading" tabindex="-1">Bigo Run</h1></div></div>
+      <div class="game-shell">
+        <div class="game-top"><span>ESPAÇO / ↑ PARA PULAR</span><span id="score">00000</span></div>
+        <canvas id="dino-canvas" aria-label="Bigo Run. Pule os obstáculos com espaço, seta para cima ou toque."></canvas>
+        <div class="game-bottom"><span id="game-message">Pronto pra gelar?</span><button id="game-start" class="primary">Começar</button></div>
+      </div>
+      <section id="admin-tools" class="admin-tools" hidden aria-label="Ferramentas locais de teste">
+        <strong>Modo de teste local</strong>
+        <label><input id="invincible" type="checkbox" checked> Invencibilidade</label>
+        <button type="button" data-test-score="500">Testar Patrick · 500</button>
+        <button type="button" data-test-score="1000">Testar noite · 1000</button>
+        <small>Partidas de teste não entram no Ranking.</small>
+      </section>
+      <section class="leaderboard" aria-labelledby="highscores-heading">
+        <div><h2 id="highscores-heading">Ranking</h2><p>O melhor resultado de cada pessoa.</p></div>
+        <ol id="highscore-list" aria-live="polite"><li>Carregando recordes…</li></ol>
+      </section>
     </section>
   </main>
   <dialog id="editor" aria-labelledby="editor-heading">
