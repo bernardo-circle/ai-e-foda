@@ -2,7 +2,7 @@ import { bindings, defineConfig } from "cf/config";
 
 export default defineConfig(({ isPreview }) => ({
   worker: {
-    name: "programacao-consagrados",
+    name: "ai-e-foda-meu-consagrado",
     entrypoint: "src/index.ts",
     compatibilityDate: "2026-09-18",
     workersDev: true,
