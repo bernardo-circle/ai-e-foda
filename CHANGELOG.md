@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.7 — 2026-12-04
+<!-- release: 9d3f02484c2f5b19807c93e524d7ce75af7009e5 -->
+<!-- isc: ISC-17, ISC-18 -->
+
+Remove Programação do título da aba do navegador; exibe apenas Ai é foda meu consagrado.
+
 ## 0.1.6 — 2026-12-04
 <!-- release: 53a33fccaf9c6f20cc2f599828863882d324ce3c -->
 <!-- isc: ISC-14, ISC-16, ISC-17 -->
