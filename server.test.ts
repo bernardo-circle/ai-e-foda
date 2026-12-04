@@ -20,6 +20,12 @@ test("dois amigos criam um evento, respondem, editam e reabrem o mural", async (
     expect([...page.matchAll(/data-member="[^"]+">([^<]+)</g)].map(m => m[1])).toEqual(
       ["Bê", "Bill", "Danilo", "Fred", "Goba", "Jony", "Luca", "Marmota", "Musa", "Sérgio"]);
     expect(page).toContain('id="schedule" hidden');
+    const home = page.split('<section id="home"')[1].split("</section>")[0];
+    expect(home).toContain("Agenda detalhada da galera");
+    expect(home).toContain("Tente ficar na frente do Goba nos rankings");
+    expect(page).toContain(">Bigo Run</h1>");
+    expect(home).not.toContain("O que vamos fazer?");
+    expect(home).not.toContain("OLÁ,");
     expect((await fetch(new URL("events", base))).status).toBe(403);
     expect((await api("events", "POST", event, "visitante")).status).toBe(403);
     expect((await fetch(server.url)).status).toBe(404);
