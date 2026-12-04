@@ -19,6 +19,10 @@ export function openMural(path: string) {
       event INTEGER REFERENCES events ON DELETE CASCADE, person TEXT NOT NULL,
       name TEXT NOT NULL, going INTEGER NOT NULL, PRIMARY KEY (event, person)
     );
+    CREATE TABLE IF NOT EXISTS game_highscores (
+      person TEXT PRIMARY KEY, score INTEGER NOT NULL CHECK(score >= 0),
+      updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
   `);
   const insert = db.query("INSERT INTO events(title,day,time,place) VALUES(?,?,?,?)");
   db.transaction(() => {

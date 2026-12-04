@@ -15,6 +15,40 @@ header{background:#333333;color:#fafafa}
 #switch-member{color:inherit;border-color:currentColor}
 #switch-member:hover{background:#444}
 #identity{margin:clamp(2rem,7vw,5rem) auto;max-width:34rem}
+.eyebrow{font-size:.76rem;font-weight:800;letter-spacing:.16em;color:var(--red);margin:0 0 .65rem}
+.home-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:2rem}
+.home-card{min-height:0;text-align:left;border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;color:var(--ink);background:#fffaf0}
+.home-card:hover{background:#fffdf8;border-color:var(--blue);transform:translateY(-2px)}
+.home-card strong{font:900 1.8rem/1.1 var(--display);color:var(--blue)}
+.home-card span:not(.card-icon){font-weight:400;color:#57576a}
+.home-card b{margin-top:.15rem;color:var(--blue)}
+.game-card .card-icon{color:var(--red)}
+.card-icon{font-size:1.5rem;color:var(--blue);margin-bottom:.5rem}
+.back-link{border:0;padding:.5rem 0;margin-top:1.3rem}
+.back-link:hover{background:transparent;text-decoration:underline}
+.game-shell{margin:1.5rem 0 4rem;border:2px solid var(--ink);background:#fffaf0;border-radius:12px;overflow:hidden;box-shadow:5px 6px 0 #d9d3c4}
+.game-top,.game-bottom{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1rem;font-size:.78rem;font-weight:800;letter-spacing:.1em}
+.game-top{border-bottom:1px dashed var(--line)}
+#score{font-variant-numeric:tabular-nums;color:var(--blue);font-size:1rem}
+#dino-canvas{display:block;width:100%;height:220px;touch-action:manipulation}
+.game-bottom{border-top:1px dashed var(--line);letter-spacing:0}
+#game-message{font-weight:600}
+.leaderboard{display:grid;grid-template-columns:minmax(13rem,.8fr) minmax(15rem,1.2fr);gap:2rem;align-items:start;margin:0 0 4rem}
+.leaderboard h2{font-size:clamp(1.7rem,3vw,2.4rem)}
+.leaderboard p{margin:.45rem 0;color:#57576a}
+#highscore-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+#highscore-list li{display:grid;grid-template-columns:2.5rem 1fr auto;gap:.75rem;align-items:center;padding:.65rem .3rem;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+#highscore-list .rank{color:var(--red);font-weight:800}
+#highscore-list .score-value{font-weight:800;color:var(--blue)}
+#highscore-list .you{font-size:.76rem;color:#57576a;margin-left:.35rem}
+#highscore-list li.current-player{background:#fffaf0}
+.admin-tools{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:-2rem 0 3rem;padding:.9rem 1rem;border:1px dashed var(--red);background:#fffaf0}
+.admin-tools[hidden]{display:none}
+.admin-tools strong{color:var(--red)}
+.admin-tools label{display:flex;align-items:center;gap:.4rem;margin:0;font-weight:600}
+.admin-tools input{width:1.1rem;height:1.1rem;margin:0;accent-color:var(--blue)}
+.admin-tools button{min-height:38px;padding:.35rem .75rem}
+.admin-tools small{color:#57576a}
 .members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin-top:1.4rem}
 .brand{font:400 clamp(1.8rem,3.4vw,2.5rem)/1.25 "Letreiro do grupo",var(--display);text-wrap:balance}
 .weekday,.month{font-weight:700}
@@ -64,6 +98,10 @@ input{display:block;width:100%;min-width:0;margin-top:.25rem;background:#fffdf8;
 .text-action,.error{color:var(--red)}.text-action{padding-left:0}
 @media(max-width:620px){
   .wrap{width:calc(100% - 2rem)}.intro{margin:2rem 0 1.4rem;align-items:flex-start;flex-direction:column}
+  .home-options{grid-template-columns:1fr}
+  #dino-canvas{height:170px}.game-top,.game-bottom{font-size:.68rem}
+  .admin-tools{margin:-2rem 0 2.5rem}
+  .leaderboard{grid-template-columns:1fr;gap:.7rem;margin-bottom:2.5rem}
   article{grid-template-columns:4.3rem 1fr}.body,.featured .body{padding:1rem .85rem}
   .featured .day,.day{font-size:2.9rem}.month,.weekday{font-size:.73rem}
   .responses{gap:.35rem}.responses span{width:100%}.responses button{padding:.45rem .75rem}.edit-link{margin-left:0}

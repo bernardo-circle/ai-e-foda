@@ -3,6 +3,22 @@ import type config from "../cloudflare.config";
 import { muralHandler } from "./app";
 
 type Env = InferEnv<typeof config.worker>;
+let gameScoresSchema: Promise<void> | undefined;
+
+async function ensureGameScoresSchema(env: Env) {
+  if (!gameScoresSchema) {
+    gameScoresSchema = env.DB.prepare(`CREATE TABLE IF NOT EXISTS game_highscores (
+      person TEXT PRIMARY KEY, score INTEGER NOT NULL CHECK(score >= 0),
+      updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )`).run().then(() => undefined);
+  }
+  try {
+    await gameScoresSchema;
+  } catch (error) {
+    gameScoresSchema = undefined;
+    throw error;
+  }
+}
 
 export default {
   async fetch(request: Request, env: Env) {
@@ -16,6 +32,9 @@ export default {
       if (path === invite[0] && request.method === "GET") return Response.redirect(new URL("/", request.url), 302);
       base = invite[0];
     }
+    const route = path.slice(base.length);
+    if (route === "games/highscores" || route === "games/highscore")
+      await ensureGameScoresSchema(env);
     const handle = muralHandler({
       rows: async (sql, ...values) => (await env.DB.prepare(sql).bind(...values).all()).results,
       write: async (sql, ...values) => (await env.DB.prepare(sql).bind(...values).run()).meta.changes,

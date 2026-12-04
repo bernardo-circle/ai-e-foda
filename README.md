@@ -17,6 +17,16 @@ Ao abrir ou recarregar a página, escolha um dos dez nomes para entrar. O botão
 
 Os convites, respostas e o endereço do mural sobrevivem ao reinício em `.local/mural.sqlite`, fora do Git. Para rodar apenas no Mac não é preciso instalar dependências. Rode `bun test` para testar com um banco separado.
 
+## Testar uma PR antes de publicar
+
+O fluxo é uma PR da branch de trabalho diretamente para `main`. Workers Builds cria uma URL de Preview para a branch; ao mesclar a PR em `main`, o build de produção publica no Worker principal.
+
+Os dados ficam separados por ambiente: desenvolvimento local usa `.local/mural.sqlite`; Previews usam o D1 de teste `programacao-consagrados-preview`; produção usa `programacao-consagrados`. A configuração seleciona o D1 de teste quando `cf` constrói um Preview. Nunca use o D1 de produção em um Preview.
+
+Na Cloudflare, o Worker `programacao-consagrados` precisa estar conectado ao repositório com `main` como branch de produção e **Preview Builds** habilitados. Como é um Worker existente ligado a Workers Builds, a migração única para **Worker Previews** deve ser concluída em **Settings → Builds → Set up Worker Previews**. Confira a configuração de D1 de Preview antes de habilitar builds de branches: o nome do binding deve ser exatamente `DB` e o banco deve ser o D1 de teste. A build command continua `bun install --frozen-lockfile && bun test`; a preview command é `bunx --no-install cf previews deploy` (cf 1.0.0-beta.18 ou posterior). O comando de deploy de produção continua `bunx --no-install cf deploy`.
+
+O D1 de Preview já foi criado e migrado com um evento fictício; nenhum convite, resposta ou recorde real foi copiado. Compartilhe a URL de Preview da PR com os colaboradores. Previews são públicas por padrão, assim como o app de produção.
+
 ## Publicação gratuita (Workers + D1)
 
 ### Atualizações após o merge
@@ -29,7 +39,7 @@ O GitHub Actions testa e compila as PRs para `main`. Para publicar o merge mesmo
 | Diretório | Raiz do repositório |
 | Build command | `bun install --frozen-lockfile && bun test` |
 | Deploy command (no ambiente da Cloudflare) | `bunx --no-install cf deploy` |
-| Builds de outras branches / previews | Desativados |
+| Preview Builds | Habilitados após configurar Worker Previews e o D1 de teste |
 
 O comando de publicação compila o Worker com Vite. Se os testes ou a compilação falharem, a versão anterior continua no ar. O histórico de builds no painel mostra qual commit foi publicado; o banco D1 existente continua vinculado entre versões.
 

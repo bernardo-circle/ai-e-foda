@@ -20,6 +20,12 @@ test("dois amigos criam um evento, respondem, editam e reabrem o mural", async (
     expect([...page.matchAll(/data-member="[^"]+">([^<]+)</g)].map(m => m[1])).toEqual(
       ["Bê", "Bill", "Danilo", "Fred", "Goba", "Jony", "Luca", "Marmota", "Musa", "Sérgio"]);
     expect(page).toContain('id="schedule" hidden');
+    const home = page.split('<section id="home"')[1].split("</section>")[0];
+    expect(home).toContain("Agenda detalhada da galera");
+    expect(home).toContain("Tente ficar na frente do Goba nos rankings");
+    expect(page).toContain(">Bigo Run</h1>");
+    expect(home).not.toContain("O que vamos fazer?");
+    expect(home).not.toContain("OLÁ,");
     expect((await fetch(new URL("events", base))).status).toBe(403);
     expect((await api("events", "POST", event, "visitante")).status).toBe(403);
     expect((await fetch(server.url)).status).toBe(404);
@@ -41,11 +47,27 @@ test("dois amigos criam um evento, respondem, editam e reabrem o mural", async (
     expect((await api(route, "PUT", { ...event, version })).status).toBe(409);
     expect((await api(route, "DELETE", { version })).status).toBe(409);
     expect((await api("events", "POST", { ...event, day: "2099-02-30" })).status).toBe(400);
+    expect((await api("games/highscores", "GET", undefined, "visitante")).status).toBe(403);
+    expect(await (await api("games/highscores")).json()).toEqual([]);
+    expect((await api("games/highscore", "POST", { score: -1 })).status).toBe(400);
+    expect((await api("games/highscore", "POST", { score: 12.5 })).status).toBe(400);
+    expect(await (await api("games/highscore", "POST", { score: 83 })).json()).toEqual({ best: 83, isRecord: true });
+    expect(await (await api("games/highscore", "POST", { score: 42 })).json()).toEqual({ best: 83, isRecord: false });
+    expect(await (await api("games/highscore", "POST", { score: 120 }, "sergio")).json())
+      .toEqual({ best: 120, isRecord: true });
+    expect(await (await api("games/highscores")).json()).toEqual([
+      { person: "sergio", name: "Sérgio", score: 120 },
+      { person: "be", name: "Bê", score: 83 },
+    ]);
     mural.db.close();
     mural = openMural(path);
     const saved = (await list()).find(e => e.id === id);
     expect(saved.place).toBe("Praça");
     expect(saved.replies).toHaveLength(2);
+    expect(await (await api("games/highscores")).json()).toEqual([
+      { person: "sergio", name: "Sérgio", score: 120 },
+      { person: "be", name: "Bê", score: 83 },
+    ]);
     for (const going of [0, 1, 2]) {
       expect((await api(`${route}/reply`, "PUT", { going })).status).toBe(204);
       expect((await api(`${route}/reply`, "DELETE", { going })).status).toBe(204);

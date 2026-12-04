@@ -39,18 +39,51 @@ export function muralHandler(db: MuralStore, base: string, asset: (name: string)
         headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" },
       });
     }
-    if (req.method === "GET" && ["mural.css", "mural.js", "deftone-stylus.otf"].includes(route)) {
+    if (req.method === "GET" && ["mural.css", "mural.js", "dino.js", "deftone-stylus.otf"].includes(route)) {
       const file = await asset(route);
+      const contentType = route.endsWith(".css") ? "text/css; charset=utf-8"
+        : route.endsWith(".js") ? "text/javascript; charset=utf-8"
+        : "font/otf";
       return new Response(file.body, { headers: {
-        "Content-Type": file.headers.get("Content-Type") || "application/octet-stream",
+        "Content-Type": contentType,
         "Cache-Control": "no-store", "Referrer-Policy": "no-referrer",
       } });
+    }
+    const person = req.headers.get("X-Pessoa") || "";
+    if (!Object.hasOwn(members, person)) return error("Escolha seu nome para entrar na programação.", 403);
+    if (route === "games/highscores" && req.method === "GET") {
+      const rows = await db.rows("SELECT person, score FROM game_highscores ORDER BY score DESC, person ASC");
+      return Response.json(rows.map(row => ({
+        person: String(row.person), name: members[String(row.person)], score: Number(row.score),
+      })), { headers: { "Cache-Control": "no-store" } });
+    }
+    if (route === "games/highscore" && req.method === "POST") {
+      if (req.headers.get("Origin") && req.headers.get("Origin") !== url.origin)
+        return error("Origem inválida.", 403);
+      if (req.headers.get("Content-Type") !== "application/json") return error("Envie JSON.", 415);
+      try {
+        const data = await req.json();
+        const score = data?.score;
+        if (!Number.isSafeInteger(score) || score < 0 || score > 100_000_000)
+          return error("Pontuação inválida.", 400);
+        const previous = await db.rows("SELECT score FROM game_highscores WHERE person=?", person);
+        const oldBest = previous.length ? Number(previous[0].score) : -1;
+        await db.write(`INSERT INTO game_highscores(person,score) VALUES(?,?)
+          ON CONFLICT(person) DO UPDATE SET score=MAX(game_highscores.score,excluded.score),
+          updated_at=CASE WHEN excluded.score > game_highscores.score THEN CURRENT_TIMESTAMP
+            ELSE game_highscores.updated_at END`, person, score);
+        const best = await db.rows("SELECT score FROM game_highscores WHERE person=?", person);
+        return Response.json({ best: Number(best[0].score), isRecord: score > oldBest },
+          { headers: { "Cache-Control": "no-store" } });
+      } catch (err) {
+        if (err instanceof SyntaxError) return error("Pontuação inválida.", 400);
+        console.error(err);
+        return error("Não foi possível salvar a pontuação.", 500);
+      }
     }
     const match = /^events(?:\/([1-9]\d*)(\/reply)?)?$/.exec(route);
     if (!match) return error("Não encontrado.", 404);
     const id = Number(match[1]);
-    const person = req.headers.get("X-Pessoa") || "";
-    if (!Object.hasOwn(members, person)) return error("Escolha seu nome para entrar na programação.", 403);
     if (req.method === "GET" && !id) {
       const [day, time] = localClock.format(new Date()).split(" ");
       const events = await db.rows(`SELECT e.*, (SELECT json_group_array(json_object(
