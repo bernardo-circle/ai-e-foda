@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.5 — 2026-12-04
+<!-- release: 09a10918899623102be6ac4aa629b91e20a0c717 -->
+<!-- isc: ISC-9, ISC-10, ISC-11, ISC-12, ISC-13 -->
+
+Adiciona a home, Bigo Run com Ranking persistente e um ambiente de prévia isolado da produção.
+
 ## 0.1.4 — 2026-12-03
 <!-- release: e06a06709c37c5e4bf667f779bd95ed3d99de5c1 -->
 <!-- isc: ISC-8 -->
