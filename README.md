@@ -17,26 +17,15 @@ Ao abrir ou recarregar a página, escolha um dos dez nomes para entrar. O botão
 
 Os convites, respostas e o endereço do mural sobrevivem ao reinício em `.local/mural.sqlite`, fora do Git. Para rodar apenas no Mac não é preciso instalar dependências. Rode `bun test` para testar com um banco separado.
 
-## Revisão em ambiente de teste
+## Testar uma PR antes de publicar
 
-Use a branch compartilhada `staging` para testar antes de publicar em produção:
+O fluxo é uma PR da branch de trabalho diretamente para `main`. Workers Builds cria uma URL de Preview para a branch; ao mesclar a PR em `main`, o build de produção publica no Worker principal.
 
-1. Abra uma PR da branch de trabalho para `staging`. O GitHub Actions executa os testes e a compilação.
-2. Depois do merge em `staging`, o Worker `programacao-consagrados-preview` publica essa versão em um endereço `workers.dev` próprio. Compartilhe esse link com quem vai testar.
-3. Após a validação, abra uma PR de `staging` para `main`. O merge em `main` é a promoção para produção.
+Os dados ficam separados por ambiente: desenvolvimento local usa `.local/mural.sqlite`; Previews usam o D1 de teste `programacao-consagrados-preview`; produção usa `programacao-consagrados`. A configuração seleciona o D1 de teste quando `cf` constrói um Preview. Nunca use o D1 de produção em um Preview.
 
-Configure o Worker de prévia em **Cloudflare → Workers & Pages → programacao-consagrados-preview → Settings → Builds**:
+Na Cloudflare, o Worker `programacao-consagrados` precisa estar conectado ao repositório com `main` como branch de produção e **Preview Builds** habilitados. Como é um Worker existente ligado a Workers Builds, a migração única para **Worker Previews** deve ser concluída em **Settings → Builds → Set up Worker Previews**. Confira a configuração de D1 de Preview antes de habilitar builds de branches. A build command continua `bun install --frozen-lockfile && bun test`; a preview command é `bunx --no-install cf previews deploy` (cf 1.0.0-beta.18 ou posterior). O comando de deploy de produção continua `bunx --no-install cf deploy`.
 
-| Configuração | Valor |
-| --- | --- |
-| Repositório | `bernardo-circle/ai-e-foda` |
-| Branch de produção do Worker de prévia | `staging` |
-| Build command | `bun install --frozen-lockfile && bun test` |
-| Deploy command | `DEPLOY_TARGET=preview bunx --no-install cf deploy` |
-
-A primeira configuração do banco de teste já tem uma migração dedicada. Para recriá-la em um D1 de prévia vazio, aplique `migrations-preview/` ao banco `programacao-consagrados-preview` com `bun ~/.claude/LIFEOS/TOOLS/CfEnv.ts d1 migrations apply a8fa9106-93bc-431e-8930-6ac242384f3a --dir migrations-preview`. Ela cria um evento fictício; nenhum convite, resposta ou recorde real é copiado.
-
-Os dados são separados por ambiente: desenvolvimento local usa `.local/mural.sqlite`; prévia usa o D1 `programacao-consagrados-preview`; produção usa o D1 `programacao-consagrados`. Os recordes ficam na tabela `game_highscores` do D1 do ambiente correspondente e sobrevivem a novas versões. Nunca troque o binding do Worker de prévia pelo D1 de produção.
+O D1 de Preview já foi criado e migrado com um evento fictício; nenhum convite, resposta ou recorde real foi copiado. Compartilhe a URL de Preview da PR com os colaboradores. Previews são públicas por padrão, assim como o app de produção.
 
 ## Publicação gratuita (Workers + D1)
 
@@ -50,7 +39,7 @@ O GitHub Actions testa e compila as PRs para `main`. Para publicar o merge mesmo
 | Diretório | Raiz do repositório |
 | Build command | `bun install --frozen-lockfile && bun test` |
 | Deploy command (no ambiente da Cloudflare) | `bunx --no-install cf deploy` |
-| Builds de outras branches / previews | Desativados |
+| Preview Builds | Habilitados após configurar Worker Previews e o D1 de teste |
 
 O comando de publicação compila o Worker com Vite. Se os testes ou a compilação falharem, a versão anterior continua no ar. O histórico de builds no painel mostra qual commit foi publicado; o banco D1 existente continua vinculado entre versões.
 
