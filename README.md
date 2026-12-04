@@ -19,11 +19,11 @@ Os convites, respostas e o endereço do mural sobrevivem ao reinício em `.local
 
 ## Testar uma PR antes de publicar
 
-O fluxo é uma PR da branch de trabalho diretamente para `main`. Workers Builds cria uma URL de Preview para a branch; ao mesclar a PR em `main`, o build de produção publica no Worker principal.
+O fluxo é uma PR da branch de trabalho diretamente para `main`. Workers Builds cria uma URL de Preview para a branch; ao mesclar a PR em `main`, o build de produção publica no Worker `ai-e-foda-meu-consagrado`, em `https://ai-e-foda-meu-consagrado.bevinhaes.workers.dev/`.
 
 Os dados ficam separados por ambiente: desenvolvimento local usa `.local/mural.sqlite`; Previews usam o D1 de teste `programacao-consagrados-preview`; produção usa `programacao-consagrados`. A configuração seleciona o D1 de teste quando `cf` constrói um Preview. Nunca use o D1 de produção em um Preview.
 
-Na Cloudflare, o Worker `programacao-consagrados` precisa estar conectado ao repositório com `main` como branch de produção e **Preview Builds** habilitados. Como é um Worker existente ligado a Workers Builds, a migração única para **Worker Previews** deve ser concluída em **Settings → Builds → Set up Worker Previews**. Confira a configuração de D1 de Preview antes de habilitar builds de branches: o nome do binding deve ser exatamente `DB` e o banco deve ser o D1 de teste. A build command continua `bun install --frozen-lockfile && bun test`; a preview command é `bunx --no-install cf previews deploy` (cf 1.0.0-beta.18 ou posterior). O comando de deploy de produção continua `bunx --no-install cf deploy`.
+Na Cloudflare, o Worker `ai-e-foda-meu-consagrado` precisa estar conectado ao repositório com `main` como branch de produção e **Preview Builds** habilitados. Seu nome precisa corresponder a `worker.name` em `cloudflare.config.ts`; antes de mesclar a mudança de nome, renomeie o Worker conectado na Cloudflare para `ai-e-foda-meu-consagrado`, sem alterar os bindings. Como é um Worker existente ligado a Workers Builds, a migração única para **Worker Previews** deve ser concluída em **Settings → Builds → Set up Worker Previews**. Confira a configuração de D1 de Preview antes de habilitar builds de branches: o nome do binding deve ser exatamente `DB` e o banco deve ser o D1 de teste. A build command continua `bun install --frozen-lockfile && bun test`; a preview command é `bunx --no-install cf previews deploy` (cf 1.0.0-beta.18 ou posterior). O comando de deploy de produção continua `bunx --no-install cf deploy`.
 
 O D1 de Preview já foi criado e migrado com um evento fictício; nenhum convite, resposta ou recorde real foi copiado. Compartilhe a URL de Preview da PR com os colaboradores. Previews são públicas por padrão, assim como o app de produção.
 
@@ -31,7 +31,7 @@ O D1 de Preview já foi criado e migrado com um evento fictício; nenhum convite
 
 ### Atualizações após o merge
 
-O GitHub Actions testa e compila as PRs para `main`. Para publicar o merge mesmo com o Mac desligado, conecte uma vez o **Worker existente** `programacao-consagrados` ao repositório `bernardo-circle/ai-e-foda` em **Settings → Build → Connect** no painel da Cloudflare. Autorize apenas esse repositório no GitHub. A conexão fica na conta da Cloudflare, fora deste repositório.
+O GitHub Actions testa e compila as PRs para `main`. Para publicar o merge mesmo com o Mac desligado, conecte uma vez o **Worker existente** `ai-e-foda-meu-consagrado` ao repositório `bernardo-circle/ai-e-foda` em **Settings → Build → Connect** no painel da Cloudflare. Autorize apenas esse repositório no GitHub. A conexão fica na conta da Cloudflare, fora deste repositório.
 
 | Configuração no Workers Builds | Valor |
 | --- | --- |

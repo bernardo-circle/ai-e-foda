@@ -42,9 +42,10 @@ Cada branch de PR publica uma URL de Preview do Worker para teste antes do merge
 - [x] ISC-11: Salvar a maior pontuação por pessoa sem permitir que uma partida menor substitua o recorde.
 - [x] ISC-12: Exibir o Ranking em ordem decrescente e manter os recordes após reiniciar o servidor.
 - [x] ISC-13: Isolar os dados de jogo locais, da prévia e da produção em bancos diferentes; a prévia começa apenas com dados fictícios.
-- [ ] ISC-14: Publicar cada branch de PR em uma URL de Preview acessível ligada somente ao D1 de teste.
+- [x] ISC-14: Publicar cada branch de PR em uma URL de Preview acessível ligada somente ao D1 de teste.
 - [ ] ISC-15: Anti: o Worker de prévia ou as partidas locais escrevem no D1 de produção.
-- [ ] ISC-16: Mesclar uma PR em `main` publica a versão validada no Worker de produção sem trocar ou recriar o D1 de produção.
+- [x] ISC-16: Mesclar uma PR em `main` publica a versão validada no Worker de produção sem trocar ou recriar o D1 de produção.
+- [ ] ISC-17: Disponibilizar a produção no endereço `https://ai-e-foda-meu-consagrado.bevinhaes.workers.dev/` sem trocar o D1 de produção.
 
 ## Test Strategy
 | isc | type | check | threshold | tool | anchors_to |
@@ -64,8 +65,9 @@ Cada branch de PR publica uma URL de Preview do Worker para teste antes do merge
 | ISC-14 | manual | Uma PR gera URL de Preview e o binding efetivo aponta para o UUID do D1 de teste | URL acessível; D1 de teste | Workers Builds | ambiente de teste |
 | ISC-15 | manual | Conferir IDs D1 nos dois Workers e a persistência local no SQLite isolado | nenhum acesso cruzado | revisão de configuração | segurança de dados |
 | ISC-16 | manual | Merge em main gera build de produção e mantém o binding do D1 de produção | versão ativa; D1 preservado | Workers Builds | promoção |
+| ISC-17 | manual | Abrir a nova URL HTTPS e confirmar que serve o app com o D1 de produção existente | HTTP 200; dados preservados | curl + navegador | URL compartilhável |
 
 ## Status
 Na publicação inicial foram conferidos os dez nomes, seis eventos e seis respostas. Na versão 0.1.3, a raiz HTTPS abriu a identificação, o convite antigo encaminhou para a raiz e os dois caminhos da API retornaram a mesma programação.
 ISC-1 a ISC-3: `bun test` passou em 03/12/2026, com dois clientes HTTP e banco temporário. ISC-4 aguarda teste visual: o Interceptor não está instalado no PATH. Os endpoints do mural responderam no localhost e no endereço de rede do Mac.
-Na versão em preparação, `bun test` passou com 59 verificações; os recordes estão cobertos por testes de máximo, ordenação e persistência. O D1 de teste foi criado e migrado com um evento fictício, separado do D1 de produção. A seleção de bindings por `isPreview` tem teste local. ISC-14 permanece aberto até concluir a migração para Worker Previews e confirmar o binding D1 em uma URL de PR.
+Na versão 0.1.5, `bun test` passou com 59 verificações; os recordes estão cobertos por testes de máximo, ordenação e persistência. A PR #3 gerou uma URL de Preview com o D1 de teste; o endpoint de ranking respondeu HTTP 200. O merge em `main` publicou a produção no Worker anterior, cuja raiz respondeu HTTP 200. O D1 de produção permanece ligado pelo mesmo UUID. ISC-17 está em andamento para renomear o Worker e atualizar a URL pública.

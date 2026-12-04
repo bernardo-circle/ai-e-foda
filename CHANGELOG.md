@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.6 — 2026-12-04
+<!-- release: 53a33fccaf9c6f20cc2f599828863882d324ce3c -->
+<!-- isc: ISC-14, ISC-16, ISC-17 -->
+
+Muda o nome do Worker e da URL pública para ai-e-foda-meu-consagrado.bevinhaes.workers.dev, mantendo os bancos locais, preview e produção isolados.
+
 ## 0.1.5 — 2026-12-04
 <!-- release: 09a10918899623102be6ac4aa629b91e20a0c717 -->
 <!-- isc: ISC-9, ISC-10, ISC-11, ISC-12, ISC-13 -->
